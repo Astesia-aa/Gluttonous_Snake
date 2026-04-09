@@ -12,6 +12,7 @@ public:
     void update();
     void render(sf::RenderWindow &window);
     bool isGameOver() const;
+    int score_;
 
 private:
     std::unique_ptr<Snake> snake_;

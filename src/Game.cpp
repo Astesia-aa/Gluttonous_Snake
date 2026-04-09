@@ -1,7 +1,8 @@
 #include "Game.h"
 #include <cstdlib>
+#include <iostream>
 
-Game::Game() : gameOver_(false)
+Game::Game() : gameOver_(false), score_(0)
 {
     snake_ = std::make_unique<Snake>();
     spawnFood();
@@ -23,6 +24,7 @@ void Game::update()
 {
     snake_->move();
     checkCollision();
+    std::cout << "Score: " << score_ << std::endl;
 }
 
 void Game::render(sf::RenderWindow &window)
@@ -44,6 +46,7 @@ void Game::checkCollision()
     if (snake_->getHeadPosition() == food_->getPosition())
     {
         snake_->grow();
+        score_ += 10;
         spawnFood();
     }
 
